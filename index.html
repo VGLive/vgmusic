@@ -38,9 +38,9 @@
         }
 
         :root {
-            --accent-1: #059669;
-            --accent-2: #10b981;
-            --accent-glow: rgba(5, 150, 105, 0.28);
+            --accent-1: #f87171;
+            --accent-2: #fb7185;
+            --accent-glow: rgba(248, 113, 113, 0.30);
         }
 
         body {
@@ -224,10 +224,10 @@
     <!-- Top Navigation Header -->
     <header class="relative z-30 w-full border-b border-slate-200/90 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/80 backdrop-blur-xl sticky top-0">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <!-- Brand Logo: fa-music in #059669 + VG Music -->
+            <!-- Brand Logo: fa-music in #059669 + VG Music in #059669 -->
             <div class="flex items-center gap-2.5">
                 <i class="fa-solid fa-music text-2xl" style="color: #059669;" aria-hidden="true"></i>
-                <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">VG Music</span>
+                <span class="font-extrabold text-xl tracking-tight" style="color: #059669;">VG Music</span>
             </div>
 
             <!-- Right Header Controls: Theme Toggle -->
@@ -268,12 +268,12 @@
                     <!-- Dynamic Station Artwork Badge -->
                     <div id="artwork-badge" class="station-artwork w-36 h-36 sm:w-40 sm:h-40 rounded-3xl flex items-center justify-center relative overflow-hidden shrink-0">
                         <div class="absolute inset-0 bg-gradient-to-tr from-black/15 via-transparent to-white/25 pointer-events-none"></div>
-                        <i id="hero-icon" class="fa-solid fa-music text-5xl sm:text-6xl text-white drop-shadow-md"></i>
+                        <i id="hero-icon" class="fa-solid fa-headphones text-5xl sm:text-6xl text-white drop-shadow-md"></i>
                     </div>
 
                     <!-- Station Title, Era Tag & Equalizer -->
                     <div class="flex-1 min-w-0">
-                        <span id="hero-era" class="inline-block text-xs font-bold uppercase tracking-widest mb-1.5" style="color: var(--accent-1);">Workout</span>
+                        <span id="hero-era" class="inline-block text-xs font-bold uppercase tracking-widest mb-1.5" style="color: var(--accent-1);">High Energy</span>
                         <h1 id="hero-title" class="font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 dark:text-white mb-2 truncate">
                             Bollywood Workout
                         </h1>
@@ -364,18 +364,18 @@
                 id: 'workout',
                 name: 'Bollywood Workout',
                 tagline: 'High-Energy Beats & Gym Anthems',
-                era: 'Workout',
-                icon: 'fa-music',
+                era: 'High Energy',
+                icon: 'fa-headphones',
                 url: 'https://drive.uber.radio/uber/bollywoodworkout/icecast.audio',
-                accent1: '#059669',
-                accent2: '#10b981',
-                glow: 'rgba(5, 150, 105, 0.30)'
+                accent1: '#f87171',
+                accent2: '#fb7185',
+                glow: 'rgba(248, 113, 113, 0.30)'
             },
             {
                 id: '2010s',
                 name: 'Bollywood 2010s',
                 tagline: 'Modern Chartbusters & Party Hits',
-                era: '2010s',
+                era: '2010s Hits',
                 icon: 'fa-guitar',
                 url: 'https://drive.uber.radio/uber/bollywood2010s/icecast.audio',
                 accent1: '#0284c7',
@@ -386,7 +386,7 @@
                 id: '2000s',
                 name: 'Bollywood 2000s',
                 tagline: 'Millennium Classics & Romantic Hits',
-                era: '2000s',
+                era: '2000s Classics',
                 icon: 'fa-compact-disc',
                 url: 'https://drive.uber.radio/uber/bollywood2000s/icecast.audio',
                 accent1: '#7c3aed',
@@ -397,7 +397,7 @@
                 id: '1990s',
                 name: 'Bollywood 1990s',
                 tagline: 'Golden Era Retro Melodies',
-                era: '1990s',
+                era: '90s Nostalgia',
                 icon: 'fa-record-vinyl',
                 url: 'https://drive.uber.radio/uber/bollywood1990s/icecast.audio',
                 accent1: '#d97706',
