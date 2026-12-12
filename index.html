@@ -5,38 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#059669">
     <title>VG Music — Bollywood Radio</title>
-
-    <!-- Inline SVG Favicon: Music Note in #059669 -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23059669' d='M499.1 6.3c8.1 6 12.9 15.6 12.9 25.7v72V368c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6V147L192 223.8V432c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6V200 128c0-14.1 9.3-26.6 22.8-30.7l320-96c9.7-2.9 20.2-1.1 28.3 5z'/%3E%3C/svg%3E" />
-
-    <!-- Google Fonts: Inter -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23059669' d='M499.1 6.3c8.1 6 12.9 15.6 12.9 25.7v72V368c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6V147L192 223.8V432c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6V200 128c0-14.1 9.3-26.6 22.8-30.7l320-96c9.7-2.9 20.2-1.1 28.3 5z'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome 6.7.2 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    }
-                }
-            }
+            theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
         };
     </script>
-
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         :root {
             --accent-1: #f87171;
             --accent-2: #fb7185;
@@ -44,12 +25,10 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
             transition: background-color 0.3s ease, color 0.3s ease;
             overflow-x: hidden;
         }
 
-        /* Subtle Station-Reactive Ambient Background Orbs */
         .ambient-orb {
             position: fixed;
             border-radius: 9999px;
@@ -80,51 +59,38 @@
         html.dark .ambient-orb-1 { opacity: 0.20; }
         html.dark .ambient-orb-2 { opacity: 0.16; }
 
-        /* Dynamic Station Artwork */
         .station-artwork {
             background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
             box-shadow: 0 18px 40px -12px var(--accent-glow);
             transition: background 0.5s ease, box-shadow 0.5s ease, transform 0.3s ease;
         }
 
-        .artwork-playing {
-            animation: artworkPulse 2.8s ease-in-out infinite;
-        }
+        .artwork-playing { animation: artworkPulse 2.8s ease-in-out infinite; }
 
         @keyframes artworkPulse {
             0%, 100% { box-shadow: 0 18px 40px -10px var(--accent-glow); transform: scale(1); }
             50% { box-shadow: 0 22px 52px -6px var(--accent-glow); transform: scale(1.02); }
         }
 
-        /* Dynamic Play Button */
         .play-btn-dynamic {
             background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
             box-shadow: 0 10px 26px -6px var(--accent-glow);
             transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.2s ease;
         }
-        .play-btn-dynamic:hover {
-            transform: scale(1.05);
-            filter: brightness(1.06);
-        }
-        .play-btn-dynamic:active {
-            transform: scale(0.96);
-        }
+        .play-btn-dynamic:hover { transform: scale(1.05); filter: brightness(1.06); }
+        .play-btn-dynamic:active { transform: scale(0.96); }
 
-        /* Live Status Dot Pulse */
         @keyframes livePulse {
             0%, 100% { transform: scale(1); opacity: 1; }
             50% { transform: scale(1.45); opacity: 0.45; }
         }
-        .live-dot-pulse {
-            animation: livePulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
+        .live-dot-pulse { animation: livePulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 
-        /* Hero CSS Equalizer Bars */
         .eq-bar {
             width: 5px;
+            height: 6px;
             border-radius: 9999px;
             background: linear-gradient(to top, var(--accent-1), var(--accent-2));
-            height: 6px;
             transition: height 0.25s ease, opacity 0.25s ease;
             opacity: 0.35;
         }
@@ -133,7 +99,6 @@
             opacity: 1;
             animation: eqBounce 1.05s ease-in-out infinite alternate;
         }
-
         .is-playing .eq-bar:nth-child(1)  { animation-duration: 0.68s; animation-delay: 0.05s; }
         .is-playing .eq-bar:nth-child(2)  { animation-duration: 0.92s; animation-delay: 0.20s; }
         .is-playing .eq-bar:nth-child(3)  { animation-duration: 0.58s; animation-delay: 0.10s; }
@@ -153,17 +118,13 @@
             100% { height: 12px; }
         }
 
-        /* Mini Equalizer inside Active Station Card */
         .mini-eq-bar {
             width: 3px;
+            height: 4px;
             border-radius: 9999px;
             background-color: var(--accent-1);
-            height: 4px;
         }
-        .mini-eq-active .mini-eq-bar {
-            animation: miniEq 0.8s ease-in-out infinite alternate;
-        }
-        .mini-eq-active .mini-eq-bar:nth-child(1) { animation-delay: 0.0s; }
+        .mini-eq-active .mini-eq-bar { animation: miniEq 0.8s ease-in-out infinite alternate; }
         .mini-eq-active .mini-eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.65s; }
         .mini-eq-active .mini-eq-bar:nth-child(3) { animation-delay: 0.1s; animation-duration: 0.9s; }
 
@@ -172,7 +133,6 @@
             100% { height: 14px; }
         }
 
-        /* Custom Volume Range Slider */
         input[type="range"].volume-slider {
             -webkit-appearance: none;
             appearance: none;
@@ -183,7 +143,8 @@
             background: linear-gradient(to right, var(--accent-1) 0%, var(--accent-2) var(--vol-pct, 90%), rgba(148, 163, 184, 0.3) var(--vol-pct, 90%));
         }
 
-        input[type="range"].volume-slider::-webkit-slider-thumb {
+        input[type="range"].volume-slider::-webkit-slider-thumb,
+        input[type="range"].volume-slider::-moz-range-thumb {
             -webkit-appearance: none;
             appearance: none;
             width: 16px;
@@ -194,21 +155,8 @@
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
             transition: transform 0.15s ease;
         }
-        input[type="range"].volume-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.18);
-        }
+        input[type="range"].volume-slider::-webkit-slider-thumb:hover { transform: scale(1.18); }
 
-        input[type="range"].volume-slider::-moz-range-thumb {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 2.5px solid var(--accent-1);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-            transition: transform 0.15s ease;
-        }
-
-        /* Active Station Card Highlight */
         .station-card-active {
             border-color: var(--accent-1) !important;
             box-shadow: 0 8px 24px -10px var(--accent-glow);
@@ -217,109 +165,73 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-emerald-600 selection:text-white">
 
-    <!-- Subtle Station-Reactive Ambient Background Glow -->
     <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
     <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
 
-    <!-- Top Navigation Header -->
     <header class="relative z-30 w-full border-b border-slate-200/90 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/80 backdrop-blur-xl sticky top-0">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <!-- Brand Logo: fa-music in #059669 + VG Music in #059669 -->
-            <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-music text-2xl" style="color: #059669;" aria-hidden="true"></i>
-                <span class="font-extrabold text-xl tracking-tight" style="color: #059669;">VG Music</span>
+            <div class="flex items-center gap-2.5" style="color: #059669;">
+                <i class="fa-solid fa-music text-2xl" aria-hidden="true"></i>
+                <span class="font-extrabold text-xl tracking-tight">VG Music</span>
             </div>
 
-            <!-- Right Header Controls: Theme Toggle -->
-            <div class="flex items-center gap-2.5">
-                <button id="theme-toggle" type="button" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors cursor-pointer" aria-label="Toggle Light or Dark Theme" title="Toggle Theme">
-                    <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
-                </button>
-            </div>
+            <button id="theme-toggle" type="button" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors cursor-pointer" aria-label="Toggle Light or Dark Theme" title="Toggle Theme">
+                <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+            </button>
         </div>
     </header>
 
-    <!-- Main Two-Column Streaming Layout -->
     <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex items-center">
         <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-            <!-- Left Column: Now Playing Stage (7 cols) -->
             <section class="lg:col-span-7 rounded-3xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/80 backdrop-blur-2xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 dark:shadow-black/30">
-                <!-- Top Meta Row: Live Status Pill + Elapsed Timer -->
                 <div class="flex items-center justify-between gap-3 mb-7">
-                    <!-- Live Status Pill -->
-                    <div id="status-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700/80 bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 transition-all">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700/80 bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 transition-all">
                         <span id="status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
                         <span id="status-label">Paused</span>
-                        <button id="retry-btn" type="button" class="hidden ml-1 px-2.5 py-0.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition-colors cursor-pointer">
-                            Retry
-                        </button>
+                        <button id="retry-btn" type="button" class="hidden ml-1 px-2.5 py-0.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition-colors cursor-pointer">Retry</button>
                     </div>
 
-                    <!-- Elapsed Listening Timer -->
                     <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100/90 dark:bg-slate-800/70 px-3 py-1.5 rounded-full">
                         <i class="fa-regular fa-clock text-[11px]"></i>
                         <span id="elapsed-timer">00:00</span>
                     </div>
                 </div>
 
-                <!-- Hero Center Stage: Dynamic Artwork + Station Info + Equalizer -->
                 <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 mb-8 text-center sm:text-left">
-                    <!-- Dynamic Station Artwork Badge -->
                     <div id="artwork-badge" class="station-artwork w-36 h-36 sm:w-40 sm:h-40 rounded-3xl flex items-center justify-center relative overflow-hidden shrink-0">
                         <div class="absolute inset-0 bg-gradient-to-tr from-black/15 via-transparent to-white/25 pointer-events-none"></div>
                         <i id="hero-icon" class="fa-solid fa-headphones text-5xl sm:text-6xl text-white drop-shadow-md"></i>
                     </div>
 
-                    <!-- Station Title, Era Tag & Equalizer -->
                     <div class="flex-1 min-w-0">
                         <span id="hero-era" class="inline-block text-xs font-bold uppercase tracking-widest mb-1.5" style="color: var(--accent-1);">High Energy</span>
-                        <h1 id="hero-title" class="font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 dark:text-white mb-2 truncate">
-                            Bollywood Workout
-                        </h1>
-                        <p id="hero-tagline" class="text-sm text-slate-500 dark:text-slate-400 mb-5">
-                            High-Energy Beats &amp; Gym Anthems
-                        </p>
+                        <h1 id="hero-title" class="font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 dark:text-white mb-2 truncate">Bollywood Workout</h1>
+                        <p id="hero-tagline" class="text-sm text-slate-500 dark:text-slate-400 mb-5">High-Energy Beats & Gym Anthems</p>
 
-                        <!-- Animated CSS Equalizer Bars (animates only while playing) -->
                         <div id="hero-equalizer" class="flex items-end justify-center sm:justify-start gap-1.5 h-8" aria-hidden="true">
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Divider -->
                 <div class="h-px w-full bg-slate-200/80 dark:bg-slate-800/80 mb-6"></div>
 
-                <!-- Playback & Volume Controls -->
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <!-- Previous / Play-Pause / Next -->
                     <div class="flex items-center gap-4">
                         <button id="prev-btn" type="button" class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-lg transition-all active:scale-95 cursor-pointer" aria-label="Previous Station" title="Previous Station (Left Arrow)">
                             <i class="fa-solid fa-backward-step"></i>
                         </button>
-
                         <button id="play-btn" type="button" class="play-btn-dynamic w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full text-white flex items-center justify-center text-2xl cursor-pointer" aria-label="Play or Pause" title="Play / Pause (Space)">
                             <i id="play-icon" class="fa-solid fa-play ml-0.5"></i>
                         </button>
-
                         <button id="next-btn" type="button" class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-lg transition-all active:scale-95 cursor-pointer" aria-label="Next Station" title="Next Station (Right Arrow)">
                             <i class="fa-solid fa-forward-step"></i>
                         </button>
                     </div>
 
-                    <!-- Volume Slider & Mute Toggle -->
                     <div class="flex items-center gap-3 w-full sm:w-auto sm:min-w-[210px] bg-slate-100/90 dark:bg-slate-800/70 px-4 py-2.5 rounded-2xl">
                         <button id="mute-btn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-200/80 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Mute or Unmute" title="Mute / Unmute (M)">
                             <i id="vol-icon" class="fa-solid fa-volume-high text-sm"></i>
@@ -330,95 +242,52 @@
                 </div>
             </section>
 
-            <!-- Right Column: Stations List (5 cols) -->
             <aside class="lg:col-span-5 rounded-3xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/80 backdrop-blur-2xl p-5 sm:p-6 shadow-xl shadow-slate-200/50 dark:shadow-black/30">
                 <div class="mb-4 px-1">
                     <h2 class="font-bold text-lg text-slate-900 dark:text-white">Stations</h2>
                 </div>
-
-                <!-- Interactive 4-Station List -->
-                <div id="station-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                    <!-- Populated via JavaScript -->
-                </div>
+                <div id="station-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
             </aside>
 
         </div>
     </main>
 
-    <!-- Footer with Keyboard Shortcut Hints -->
     <footer class="relative z-10 w-full border-t border-slate-200/80 dark:border-slate-800/80 py-4 px-4 sm:px-6 mt-auto">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <p class="font-medium">&copy; <span id="year"></span> VG Music</p>
+            <p class="font-medium">© <span id="year"></span> VG Music</p>
             <div class="hidden sm:flex items-center gap-4">
                 <span class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] font-bold">Space</kbd> Play/Pause</span>
-                <span class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] font-bold">&larr;</kbd><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] font-bold">&rarr;</kbd> Switch</span>
+                <span class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] font-bold">←</kbd><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] font-bold">→</kbd> Switch</span>
                 <span class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] font-bold">M</kbd> Mute</span>
             </div>
         </div>
     </footer>
 
     <script>
-        // 1. Station Configuration
         const stations = [
-            {
-                id: 'workout',
-                name: 'Bollywood Workout',
-                tagline: 'High-Energy Beats & Gym Anthems',
-                era: 'High Energy',
-                icon: 'fa-headphones',
-                url: 'https://drive.uber.radio/uber/bollywoodworkout/icecast.audio',
-                accent1: '#f87171',
-                accent2: '#fb7185',
-                glow: 'rgba(248, 113, 113, 0.30)'
-            },
-            {
-                id: '2010s',
-                name: 'Bollywood 2010s',
-                tagline: 'Modern Chartbusters & Party Hits',
-                era: '2010s Hits',
-                icon: 'fa-guitar',
-                url: 'https://drive.uber.radio/uber/bollywood2010s/icecast.audio',
-                accent1: '#0284c7',
-                accent2: '#38bdf8',
-                glow: 'rgba(2, 132, 199, 0.30)'
-            },
-            {
-                id: '2000s',
-                name: 'Bollywood 2000s',
-                tagline: 'Millennium Classics & Romantic Hits',
-                era: '2000s Classics',
-                icon: 'fa-compact-disc',
-                url: 'https://drive.uber.radio/uber/bollywood2000s/icecast.audio',
-                accent1: '#7c3aed',
-                accent2: '#a78bfa',
-                glow: 'rgba(124, 58, 237, 0.30)'
-            },
-            {
-                id: '1990s',
-                name: 'Bollywood 1990s',
-                tagline: 'Golden Era Retro Melodies',
-                era: '90s Nostalgia',
-                icon: 'fa-record-vinyl',
-                url: 'https://drive.uber.radio/uber/bollywood1990s/icecast.audio',
-                accent1: '#d97706',
-                accent2: '#fbbf24',
-                glow: 'rgba(217, 119, 6, 0.30)'
-            }
+            { name: 'Bollywood Workout', tagline: 'High-Energy Beats & Gym Anthems', era: 'High Energy', icon: 'fa-headphones', url: 'https://drive.uber.radio/uber/bollywoodworkout/icecast.audio', accent1: '#f87171', accent2: '#fb7185', glow: 'rgba(248, 113, 113, 0.30)' },
+            { name: 'Bollywood 2010s', tagline: 'Modern Chartbusters & Party Hits', era: '2010s Hits', icon: 'fa-guitar', url: 'https://drive.uber.radio/uber/bollywood2010s/icecast.audio', accent1: '#0284c7', accent2: '#38bdf8', glow: 'rgba(2, 132, 199, 0.30)' },
+            { name: 'Bollywood 2000s', tagline: 'Millennium Classics & Romantic Hits', era: '2000s Classics', icon: 'fa-compact-disc', url: 'https://drive.uber.radio/uber/bollywood2000s/icecast.audio', accent1: '#7c3aed', accent2: '#a78bfa', glow: 'rgba(124, 58, 237, 0.30)' },
+            { name: 'Bollywood 1990s', tagline: 'Golden Era Retro Melodies', era: '90s Nostalgia', icon: 'fa-record-vinyl', url: 'https://drive.uber.radio/uber/bollywood1990s/icecast.audio', accent1: '#d97706', accent2: '#fbbf24', glow: 'rgba(217, 119, 6, 0.30)' }
         ];
 
-        // 2. Application State
+        const statusConfig = {
+            paused:     { dot: 'bg-slate-400',                  label: 'Paused',        icon: 'fa-play ml-0.5' },
+            connecting: { dot: 'bg-amber-500 animate-pulse',    label: 'Connecting',    icon: 'fa-circle-notch fa-spin' },
+            playing:    { dot: 'bg-red-500 live-dot-pulse',     label: 'Live',          icon: 'fa-pause' },
+            error:      { dot: 'bg-rose-500',                   label: 'Network Error', icon: 'fa-play ml-0.5' }
+        };
+
         let currentIdx = 0;
-        let streamState = 'paused'; // 'paused' | 'connecting' | 'playing' | 'error'
+        let streamState = 'paused';
         let isMuted = false;
         let lastVolume = 0.9;
         let elapsedSeconds = 0;
         let elapsedInterval = null;
 
-        // 3. Audio Element
         const audio = new Audio();
         audio.preload = 'none';
 
-        // 4. DOM References
         const $ = id => document.getElementById(id);
         const heroTitle = $('hero-title');
         const heroTagline = $('hero-tagline');
@@ -426,11 +295,7 @@
         const heroIcon = $('hero-icon');
         const artworkBadge = $('artwork-badge');
         const heroEqualizer = $('hero-equalizer');
-        const playBtn = $('play-btn');
         const playIcon = $('play-icon');
-        const prevBtn = $('prev-btn');
-        const nextBtn = $('next-btn');
-        const muteBtn = $('mute-btn');
         const volIcon = $('vol-icon');
         const volSlider = $('vol-slider');
         const volPct = $('vol-pct');
@@ -439,110 +304,64 @@
         const retryBtn = $('retry-btn');
         const stationGrid = $('station-grid');
         const elapsedTimerEl = $('elapsed-timer');
-        const themeToggle = $('theme-toggle');
         const themeIcon = $('theme-icon');
 
-        // 5. Load Persisted Preferences (Light Theme Strictly Default)
+        const store = {
+            get: key => { try { return localStorage.getItem(key); } catch { return null; } },
+            set: (key, val) => { try { localStorage.setItem(key, val); } catch {} }
+        };
+
         function loadPreferences() {
-            try {
-                const savedTheme = localStorage.getItem('vg_theme');
-                if (savedTheme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                    themeIcon.className = 'fa-solid fa-sun text-sm';
-                } else {
-                    document.documentElement.classList.remove('dark');
-                    themeIcon.className = 'fa-solid fa-moon text-sm';
-                }
+            const isDark = store.get('vg_theme') === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            themeIcon.className = `fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} text-sm`;
 
-                const savedVol = parseFloat(localStorage.getItem('vg_volume'));
-                if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) {
-                    lastVolume = savedVol;
-                    audio.volume = savedVol;
-                    volSlider.value = savedVol;
-                } else {
-                    audio.volume = 0.9;
-                    volSlider.value = 0.9;
-                }
-                updateVolumeUI();
-            } catch (e) {
-                audio.volume = 0.9;
-                updateVolumeUI();
-            }
+            const savedVol = parseFloat(store.get('vg_volume'));
+            const vol = !isNaN(savedVol) && savedVol >= 0 && savedVol <= 1 ? savedVol : 0.9;
+            lastVolume = vol;
+            audio.volume = vol;
+            updateVolumeUI();
         }
 
-        // 6. Dynamic Station Accent Theme
-        function applyStationTheme(station) {
-            const root = document.documentElement;
-            root.style.setProperty('--accent-1', station.accent1);
-            root.style.setProperty('--accent-2', station.accent2);
-            root.style.setProperty('--accent-glow', station.glow);
-        }
-
-        // 7. Elapsed Listening Timer
-        function startElapsedTimer() {
-            stopElapsedTimer();
+        function startTimer() {
+            stopTimer();
             elapsedInterval = setInterval(() => {
                 elapsedSeconds++;
-                const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-                const secs = String(elapsedSeconds % 60).padStart(2, '0');
-                elapsedTimerEl.textContent = `${mins}:${secs}`;
+                const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+                const s = String(elapsedSeconds % 60).padStart(2, '0');
+                elapsedTimerEl.textContent = `${m}:${s}`;
             }, 1000);
         }
 
-        function stopElapsedTimer() {
-            if (elapsedInterval) {
-                clearInterval(elapsedInterval);
-                elapsedInterval = null;
-            }
+        function stopTimer() {
+            clearInterval(elapsedInterval);
+            elapsedInterval = null;
         }
 
-        function resetElapsedTimer() {
-            stopElapsedTimer();
-            elapsedSeconds = 0;
-            elapsedTimerEl.textContent = '00:00';
-        }
+        function setStreamState(state) {
+            streamState = state;
+            const cfg = statusConfig[state];
+            const isPlaying = state === 'playing';
 
-        // 8. Stream State & UI Sync
-        function setStreamState(newState) {
-            streamState = newState;
+            statusDot.className = `w-2 h-2 rounded-full ${cfg.dot}`;
+            statusLabel.textContent = cfg.label;
+            playIcon.className = `fa-solid ${cfg.icon}`;
+            retryBtn.classList.toggle('hidden', state !== 'error');
+            heroEqualizer.classList.toggle('is-playing', isPlaying);
+            artworkBadge.classList.toggle('artwork-playing', isPlaying);
 
-            retryBtn.classList.add('hidden');
-            heroEqualizer.classList.remove('is-playing');
-            artworkBadge.classList.remove('artwork-playing');
-
-            if (newState === 'paused') {
-                statusDot.className = 'w-2 h-2 rounded-full bg-slate-400';
-                statusLabel.textContent = 'Paused';
-                playIcon.className = 'fa-solid fa-play ml-0.5';
-                stopElapsedTimer();
-            } else if (newState === 'connecting') {
-                statusDot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
-                statusLabel.textContent = 'Connecting';
-                playIcon.className = 'fa-solid fa-circle-notch fa-spin';
-                stopElapsedTimer();
-            } else if (newState === 'playing') {
-                statusDot.className = 'w-2 h-2 rounded-full bg-red-500 live-dot-pulse';
-                statusLabel.textContent = 'Live';
-                playIcon.className = 'fa-solid fa-pause';
-                heroEqualizer.classList.add('is-playing');
-                artworkBadge.classList.add('artwork-playing');
-                startElapsedTimer();
-            } else if (newState === 'error') {
-                statusDot.className = 'w-2 h-2 rounded-full bg-rose-500';
-                statusLabel.textContent = 'Network Error';
-                retryBtn.classList.remove('hidden');
-                playIcon.className = 'fa-solid fa-play ml-0.5';
-                stopElapsedTimer();
-            }
-
-            renderStationGrid();
+            isPlaying ? startTimer() : stopTimer();
+            renderStations();
             updateMediaSession();
         }
 
-        // 9. Update Hero Stage
-        function updateHeroUI() {
+        function updateHero() {
             const st = stations[currentIdx];
-            applyStationTheme(st);
+            const root = document.documentElement.style;
+            root.setProperty('--accent-1', st.accent1);
+            root.setProperty('--accent-2', st.accent2);
+            root.setProperty('--accent-glow', st.glow);
+
             heroTitle.textContent = st.name;
             heroTagline.textContent = st.tagline;
             heroEra.textContent = st.era;
@@ -551,149 +370,78 @@
             updateMediaSession();
         }
 
-        // 10. Render Interactive Stations List
-        function renderStationGrid() {
-            stationGrid.innerHTML = '';
-            stations.forEach((st, idx) => {
+        function renderStations() {
+            stationGrid.innerHTML = stations.map((st, idx) => {
                 const isActive = idx === currentIdx;
                 const isPlayingThis = isActive && streamState === 'playing';
+                const cardStyle = isActive
+                    ? 'station-card-active bg-slate-50 dark:bg-slate-800/90'
+                    : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:bg-slate-100/80 dark:hover:bg-slate-800/60';
 
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.className = `w-full text-left group relative flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer ${
-                    isActive
-                        ? 'station-card-active bg-slate-50 dark:bg-slate-800/90'
-                        : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:bg-slate-100/80 dark:hover:bg-slate-800/60'
-                }`;
-
-                card.innerHTML = `
-                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm transition-transform group-hover:scale-105" style="background: linear-gradient(135deg, ${st.accent1}, ${st.accent2});">
-                        <i class="fa-solid ${st.icon} text-lg"></i>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center gap-2 mb-0.5">
-                            <span class="font-bold text-sm text-slate-900 dark:text-white truncate">${st.name}</span>
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-200/70 dark:bg-slate-700/80 text-slate-600 dark:text-slate-300 shrink-0">${st.era}</span>
+                return `
+                    <button type="button" data-idx="${idx}" class="w-full text-left group relative flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer ${cardStyle}">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm transition-transform group-hover:scale-105" style="background: linear-gradient(135deg, ${st.accent1}, ${st.accent2});">
+                            <i class="fa-solid ${st.icon} text-lg"></i>
                         </div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${st.tagline}</p>
-                    </div>
-                    ${isPlayingThis ? `
-                        <div class="mini-eq-active flex items-end gap-0.5 h-3.5 pr-1 shrink-0" aria-label="Playing">
-                            <span class="mini-eq-bar"></span>
-                            <span class="mini-eq-bar"></span>
-                            <span class="mini-eq-bar"></span>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="font-bold text-sm text-slate-900 dark:text-white truncate">${st.name}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-200/70 dark:bg-slate-700/80 text-slate-600 dark:text-slate-300 shrink-0">${st.era}</span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${st.tagline}</p>
                         </div>
-                    ` : ''}
-                `;
+                        ${isPlayingThis ? '<div class="mini-eq-active flex items-end gap-0.5 h-3.5 pr-1 shrink-0" aria-label="Playing"><span class="mini-eq-bar"></span><span class="mini-eq-bar"></span><span class="mini-eq-bar"></span></div>' : ''}
+                    </button>`;
+            }).join('');
+        }
 
-                card.addEventListener('click', () => {
-                    if (currentIdx === idx && streamState === 'playing') {
-                        togglePlayPause();
-                    } else {
-                        selectAndPlayStation(idx);
-                    }
-                });
-
-                stationGrid.appendChild(card);
+        function playAudio() {
+            setStreamState('connecting');
+            const p = audio.play();
+            if (p) p.then(() => setStreamState('playing')).catch(err => {
+                if (err?.name !== 'AbortError') setStreamState('error');
             });
         }
 
-        // 11. Playback Controls
-        function selectAndPlayStation(idx) {
-            currentIdx = idx;
-            resetElapsedTimer();
-            updateHeroUI();
-            loadAndPlayCurrent();
-        }
-
-        function loadAndPlayCurrent() {
-            const st = stations[currentIdx];
-            setStreamState('connecting');
-            audio.src = st.url;
+        function loadAndPlay() {
+            audio.src = stations[currentIdx].url;
             audio.load();
-
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-                playPromise
-                    .then(() => setStreamState('playing'))
-                    .catch((err) => {
-                        if (err && err.name === 'AbortError') return;
-                        setStreamState('error');
-                    });
-            }
+            playAudio();
         }
 
-        function togglePlayPause() {
+        function selectStation(idx) {
+            currentIdx = idx;
+            stopTimer();
+            elapsedSeconds = 0;
+            elapsedTimerEl.textContent = '00:00';
+            updateHero();
+            loadAndPlay();
+        }
+
+        function togglePlay() {
             if (streamState === 'playing' || streamState === 'connecting') {
                 audio.pause();
                 setStreamState('paused');
+            } else if (!audio.src || streamState === 'error') {
+                loadAndPlay();
             } else {
-                if (!audio.src || streamState === 'error') {
-                    loadAndPlayCurrent();
-                } else {
-                    setStreamState('connecting');
-                    const playPromise = audio.play();
-                    if (playPromise !== undefined) {
-                        playPromise
-                            .then(() => setStreamState('playing'))
-                            .catch((err) => {
-                                if (err && err.name === 'AbortError') return;
-                                setStreamState('error');
-                            });
-                    }
-                }
+                playAudio();
             }
         }
 
-        function playNext() {
-            selectAndPlayStation((currentIdx + 1) % stations.length);
-        }
+        const playNext = () => selectStation((currentIdx + 1) % stations.length);
+        const playPrev = () => selectStation((currentIdx - 1 + stations.length) % stations.length);
 
-        function playPrev() {
-            selectAndPlayStation((currentIdx - 1 + stations.length) % stations.length);
-        }
-
-        audio.addEventListener('error', () => {
-            if (streamState !== 'paused') setStreamState('error');
-        });
-
-        audio.addEventListener('waiting', () => {
-            if (streamState === 'playing') setStreamState('connecting');
-        });
-
-        audio.addEventListener('playing', () => {
-            setStreamState('playing');
-        });
-
-        // 12. Volume & Mute
         function updateVolumeUI() {
-            const effectiveVol = isMuted ? 0 : audio.volume;
-            const pct = Math.round(effectiveVol * 100);
+            const vol = isMuted ? 0 : audio.volume;
+            const pct = Math.round(vol * 100);
             volPct.textContent = `${pct}%`;
-            volSlider.value = effectiveVol;
+            volSlider.value = vol;
             volSlider.style.setProperty('--vol-pct', `${pct}%`);
-
-            if (pct === 0) {
-                volIcon.className = 'fa-solid fa-volume-xmark text-sm text-rose-500';
-            } else if (pct < 50) {
-                volIcon.className = 'fa-solid fa-volume-low text-sm';
-            } else {
-                volIcon.className = 'fa-solid fa-volume-high text-sm';
-            }
+            volIcon.className = pct === 0
+                ? 'fa-solid fa-volume-xmark text-sm text-rose-500'
+                : `fa-solid ${pct < 50 ? 'fa-volume-low' : 'fa-volume-high'} text-sm`;
         }
-
-        volSlider.addEventListener('input', (e) => {
-            const val = parseFloat(e.target.value);
-            audio.volume = val;
-            if (val > 0) {
-                isMuted = false;
-                lastVolume = val;
-            } else {
-                isMuted = true;
-            }
-            try { localStorage.setItem('vg_volume', val); } catch (err) {}
-            updateVolumeUI();
-        });
 
         function toggleMute() {
             if (isMuted || audio.volume === 0) {
@@ -707,65 +455,67 @@
             updateVolumeUI();
         }
 
-        muteBtn.addEventListener('click', toggleMute);
-
-        // 13. Theme Toggle (Persisted in localStorage)
-        themeToggle.addEventListener('click', () => {
-            const isDark = document.documentElement.classList.toggle('dark');
-            themeIcon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
-            try {
-                localStorage.setItem('vg_theme', isDark ? 'dark' : 'light');
-            } catch (e) {}
-        });
-
-        // 14. Media Session API
         function updateMediaSession() {
             if (!('mediaSession' in navigator)) return;
             const st = stations[currentIdx];
             try {
-                navigator.mediaSession.metadata = new MediaMetadata({
-                    title: st.name,
-                    artist: 'VG Music',
-                    album: st.tagline
-                });
+                navigator.mediaSession.metadata = new MediaMetadata({ title: st.name, artist: 'VG Music', album: st.tagline });
                 navigator.mediaSession.playbackState = streamState === 'playing' ? 'playing' : 'paused';
-                navigator.mediaSession.setActionHandler('play', () => togglePlayPause());
-                navigator.mediaSession.setActionHandler('pause', () => togglePlayPause());
-                navigator.mediaSession.setActionHandler('previoustrack', () => playPrev());
-                navigator.mediaSession.setActionHandler('nexttrack', () => playNext());
-            } catch (e) {}
+            } catch {}
         }
 
-        // 15. Keyboard Shortcuts
-        document.addEventListener('keydown', (e) => {
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if ('mediaSession' in navigator) {
+            try {
+                navigator.mediaSession.setActionHandler('play', togglePlay);
+                navigator.mediaSession.setActionHandler('pause', togglePlay);
+                navigator.mediaSession.setActionHandler('previoustrack', playPrev);
+                navigator.mediaSession.setActionHandler('nexttrack', playNext);
+            } catch {}
+        }
 
-            if (e.code === 'Space') {
-                e.preventDefault();
-                togglePlayPause();
-            } else if (e.code === 'ArrowRight') {
-                e.preventDefault();
-                playNext();
-            } else if (e.code === 'ArrowLeft') {
-                e.preventDefault();
-                playPrev();
-            } else if (e.key === 'm' || e.key === 'M') {
-                e.preventDefault();
-                toggleMute();
-            }
+        audio.addEventListener('error', () => { if (streamState !== 'paused') setStreamState('error'); });
+        audio.addEventListener('waiting', () => { if (streamState === 'playing') setStreamState('connecting'); });
+        audio.addEventListener('playing', () => setStreamState('playing'));
+
+        stationGrid.addEventListener('click', e => {
+            const card = e.target.closest('button[data-idx]');
+            if (!card) return;
+            const idx = Number(card.dataset.idx);
+            currentIdx === idx && streamState === 'playing' ? togglePlay() : selectStation(idx);
         });
 
-        // 16. Event Bindings & Init
-        playBtn.addEventListener('click', togglePlayPause);
-        prevBtn.addEventListener('click', playPrev);
-        nextBtn.addEventListener('click', playNext);
-        retryBtn.addEventListener('click', loadAndPlayCurrent);
+        volSlider.addEventListener('input', e => {
+            const val = parseFloat(e.target.value);
+            audio.volume = val;
+            isMuted = val === 0;
+            if (val > 0) lastVolume = val;
+            store.set('vg_volume', val);
+            updateVolumeUI();
+        });
+
+        $('theme-toggle').addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            themeIcon.className = `fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} text-sm`;
+            store.set('vg_theme', isDark ? 'dark' : 'light');
+        });
+
+        $('play-btn').addEventListener('click', togglePlay);
+        $('prev-btn').addEventListener('click', playPrev);
+        $('next-btn').addEventListener('click', playNext);
+        $('mute-btn').addEventListener('click', toggleMute);
+        retryBtn.addEventListener('click', loadAndPlay);
+
+        document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            const actions = { Space: togglePlay, ArrowRight: playNext, ArrowLeft: playPrev };
+            const fn = actions[e.code] || (e.key.toLowerCase() === 'm' ? toggleMute : null);
+            if (fn) { e.preventDefault(); fn(); }
+        });
 
         $('year').textContent = new Date().getFullYear();
-
         loadPreferences();
-        updateHeroUI();
-        renderStationGrid();
+        updateHero();
+        renderStations();
     </script>
 </body>
 </html>
